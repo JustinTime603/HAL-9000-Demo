@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-23T16:00:00Z",
+  "projects": [
+    {"name": "split_bill", "status": "building", "done": 1, "total": 2},
+    {"name": "recipe_box", "status": "done", "done": 6, "total": 6}
+  ],
+  "tasks": [
+    {"id": "BILL-01", "project": "split_bill", "status": "done"},
+    {"id": "BILL-02", "project": "split_bill", "status": "stuck"},
+    {"id": "RECIPE-01", "project": "recipe_box", "status": "done"}
+  ],
+  "waiting_approval": ["plan for plant_reminder"],
+  "alerts": ["BILL-02 failed twice", "a log line held Bearer abc123"],
+  "activity": [],
+  "lessons": ["Read the goal again before you repair a test", "Keep money in whole cents until the last step"]
+}
