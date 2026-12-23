@@ -4,7 +4,7 @@ HAL is my personal project. I give it a goal in plain words, and a team of AI ag
 
 ### [▶ Click here to open the demo](https://justintime603.github.io/HAL-9000-Demo/)
 
-[![A goal going through HAL's factory. Click to open the demo.](media/hal-demo.gif)](https://justintime603.github.io/HAL-9000-Demo/)
+[![An idea going through HAL's factory. Click to open the demo.](media/hal-demo.gif)](https://justintime603.github.io/HAL-9000-Demo/)
 
 **This is a demo, not HAL itself.** It replays one small idea with made-up data. No AI is running in it. The code of HAL is in a private repository.
 
@@ -17,7 +17,7 @@ HAL is my personal project. I give it a goal in plain words, and a team of AI ag
 - change a line in the logbook and see it get caught;
 - send an agent up and down the trust ladder.
 
-Is the 3D slow on your laptop? [Open the simple version](https://justintime603.github.io/HAL-9000-Demo/#simple). If you'd rather watch: [a video of 77 seconds](media/hal-demo.mp4).
+Is the 3D slow on your laptop? [Open the simple version](https://justintime603.github.io/HAL-9000-Demo/#simple). If you'd rather watch: [a video of 92 seconds](media/hal-demo.mp4).
 
 Prefer a copy on your own computer? Click **Code**, then **Download ZIP**, unpack it and open `index.html`. It's one file, with nothing to install, and it works without internet.
 
