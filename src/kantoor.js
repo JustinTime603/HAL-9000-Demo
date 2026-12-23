@@ -12,7 +12,7 @@ import { F, demo, isNl, zelfAntwoord } from "./gegevens.js";
 
 const huis = document.getElementById("fab3d") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "fab3d" }));
 huis.innerHTML = `<canvas class="beeld" tabindex="0" aria-label="The factory hall in 3D. Drag to turn, click someone to talk."></canvas><div class="labels"></div>
-<div class="acties"><button class="hoofd" data-id="loop" aria-pressed="false">Walk around</button><button data-id="trein" aria-pressed="false">Ride the train</button><button data-id="uitzicht">Enjoy the view</button><button data-id="start">Follow the goal</button><button data-id="simpel">Simple version</button></div>
+<div class="acties"><button class="hoofd" data-id="loop" aria-pressed="false">Walk around</button><button data-id="trein" aria-pressed="false">Ride the train</button><button data-id="uitzicht">Enjoy the view</button><button data-id="start">Follow the idea</button><button data-id="simpel">Simple version</button></div>
 <button class="aanspreken" data-id="spreek" hidden></button><canvas class="kaart" width="380" height="330" role="img" aria-label="Map. Click to go to a station."></canvas>
 <div class="stok" aria-hidden="true"><div></div></div><p class="hint" hidden></p><p class="melding" role="status" hidden></p><span class="merk"></span>
 <section class="paneel" data-id="paneel" hidden><button class="dicht" data-id="dicht" aria-label="Close">✕</button><span class="tag" data-id="tag"></span><h2 data-id="titel"></h2><p data-id="tekst"></p><div class="lijst" data-id="lijst"></div><div class="feit" data-id="feit"><b></b><span></span></div><div class="inhoud" data-id="inhoud"></div>
@@ -225,7 +225,7 @@ function toon(i) {
   demo.stop = s.id; demo.phase = 0; ververs(); if (eerst) nieuwWerk(true);
   paneel({ tag: i ? "" : "Demo with example data", soort: "nieuw", titel: s.title, tekst: s.text, stap: i }); fill($("inhoud"), i, (n) => { demo.phase = n; ververs(); aanraak(); vuil = true; });
   for (const m of mensen) if (drukBij(m)) { const u = m.userData, h = u.thuis; m.position.set(h.x, m.position.y, h.z); m.rotation.y = h.r; u.y = h.y; u.stand = "werkt"; u.wacht = 60000; u.terug = null; u.groet = 0; if (u.plek) u.plek.bezet = u.plek = null; }     // whoever has work is at their place
-  $("vorige").disabled = !i; $("volgende").textContent = !i ? "Follow the goal" : i === STOPS.length - 1 ? "Look around" : "Next"; $("teller").textContent = i && i <= tours ? `${i} of ${tours}` : ""; setTimeout(maten, 30);
+  $("vorige").disabled = !i; $("volgende").textContent = !i ? "Follow the idea" : i === STOPS.length - 1 ? "Look around" : "Next"; $("teller").textContent = i && i <= tours ? `${i} of ${tours}` : ""; setTimeout(maten, 30);
   vliegNaar(zicht(s), 1900); const q = s.station && plek[s.station], d = q ? V3(plaats(q.li).x + 3.6, 0, zVan(q.i) - (smal() ? 3.6 : 2.6)) : s.id === "brain" ? V3(5.4, 0, wereld.brein.z + 2.4) : s.id === "begin" ? V3(0, 0, 20) : V3(-2, 0, 45); const v = V3().subVectors(d, gids.position); if (v.length() > 7) gids.position.copy(d).addScaledVector(v.normalize(), -5); gids.userData.doel = d; if (stem) voorlezen();
 }
 const stilte = () => { stem = false; knop("voorlezen", false); try { speechSynthesis.cancel(); } catch (e) { /* geen stem */ } };
@@ -272,7 +272,7 @@ function tik(nu) {
 function ververs() {
   G = F.gegevens(); const n = stand(G), z = G.zones || {}, s = JSON.stringify([n.pakken.map((p) => [p.id, p.i, p.vak, p.fout, p.af, p.bezig]), n.tel, G.nodig, z.personal, z.work, G.claude?.today, G.echt, G.weg]); S = n; kluisDicht(z); if (s !== sig) { sig = s; nieuwWerk(); } const m = Q(".merk"); const t = G.echt ? "Live" : G.weg ? "Away" : "Example"; if (m.textContent !== t) { m.textContent = t; m.className = "merk " + (G.echt ? "live" : ""); }
 }
-const drukBij = (m) => { const u = m.userData; if (u.id === "referee" && demo.stop) return demo.stop === "ask"; if (u.id === "c2" && demo.stop) return demo.stop === "exam"; if (["planner", "writer", "checker", "dev", "rev"].includes(u.id)) return doet(u.id, G)[0] !== "vrij"; return /klantp|jijk|referee|^c\d/.test(u.id) ? false : !!S.lijst[u.bij]?.some((p) => p.bezig); };
+const drukBij = (m) => { const u = m.userData; if (u.id === "referee" && demo.stop) return demo.stop === "ask"; if (u.id === "c2" && demo.stop) return demo.stop === "exam"; if (u.id === "jijk" && demo.stop) return demo.stop === "idea"; if (["planner", "writer", "checker", "dev", "rev"].includes(u.id)) return doet(u.id, G)[0] !== "vrij"; return /klantp|jijk|referee|^c\d/.test(u.id) ? false : !!S.lijst[u.bij]?.some((p) => p.bezig); };
 function stapWereld(dt) {
   if (!calm.matches || lopen) sim += dt; const t = sim / 1000; zetKisten(dt); buiten(t); leven.stap(calm.matches ? 0 : dt, t, drukBij, spreek, cam.position, dt, calm.matches);
   // whoever stands between you and the person you talk to steps out of the picture

@@ -41,6 +41,10 @@ A wide exam with new questions for every role. About 40% are trick questions. Th
 
 None of these differences is proven, not even the total. The drop of the test writer is being looked into: a second test with 30 other tasks showed no drop.
 
+### Does HAL brainstorm well?
+
+Not yet proven. Claude played me in made-up talks and judged them with a strict list that was fixed beforehand. In the first round HAL failed. In the second round, with new ideas, he passed two of three talks and failed the third: when I changed my mind, he put the idea away. That is repaired, but the third round still has to show it.
+
 ### Being tested now
 
 | Idea | First numbers | Why it isn't in HAL yet |

@@ -36,7 +36,7 @@
 #fab3d.tour .paneel{width:min(500px,42%);padding:20px 22px}
 #fab3d .inhoud{margin-top:14px;display:grid;gap:10px;justify-items:start}#fab3d .inhoud:empty{display:none}#fab3d .inhoud>*,#fab3d .inhoud>div>*{max-width:100%}#fab3d .inhoud>:not(button){width:100%}#fab3d .inhoud>div:not([class]){display:grid;gap:10px;justify-items:start}#fab3d .inhoud>div:not([class])>:not(button){width:100%}
 #fab3d .inhoud p{margin:0}#fab3d .inhoud ol,#fab3d .inhoud ul{margin:0;padding:0;list-style:none}
-#fab3d .stap{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:4px!important}#fab3d .stap li{font-size:13px;font-weight:700;text-align:center;padding:5px 0;border-radius:7px;background:#383f78;color:#c4cbf0}#fab3d .stap .af{background:#2f6d55;color:#d5ffe4}#fab3d .stap .nu{background:var(--geel);color:#2a1c00}
+#fab3d .stap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:4px!important}#fab3d .stap li{font-size:13px;font-weight:700;text-align:center;padding:5px 0;border-radius:7px;background:#383f78;color:#c4cbf0}#fab3d .stap .af{background:#2f6d55;color:#d5ffe4}#fab3d .stap .nu{background:var(--geel);color:#2a1c00}
 #fab3d .doel{counter-reset:n;display:grid;gap:5px}#fab3d .doel li{counter-increment:n;background:#f6f4ff;color:#23264c;border-radius:9px;padding:8px 12px 8px 36px;position:relative;font-size:15px}#fab3d .doel li::before{content:counter(n);position:absolute;left:13px;font-weight:800;color:#6a5fd0}#fab3d .doel .raak{background:var(--geel);color:#2a1c00}#fab3d .doel .raak::before{color:#7a4d00}
 #fab3d .code{margin:0;background:#14173a;color:#e8ebff;border-radius:10px;padding:12px 14px;font:13px/1.5 Consolas,ui-monospace,Menlo,monospace;overflow-x:auto}
 #fab3d .tests{display:grid;gap:5px}#fab3d .tests li{display:flex;gap:10px;align-items:baseline;background:#343b74;border-radius:9px;padding:7px 11px;font-size:15px}#fab3d .tests b{flex:none;font-size:13px;border-radius:6px;padding:1px 8px;background:#8d97d6;color:#14173a}#fab3d .tests .ok b{background:#7df0a5}#fab3d .tests .mis b{background:#ff8f98}#fab3d .tests small{display:block;color:#ffc9cd;font-size:14px}
@@ -54,3 +54,6 @@
 #fab3d.tour .stappen{position:sticky;bottom:-20px;margin:14px -22px -20px;padding:10px 22px 18px;background:#262a55;z-index:1}
 @container fab (max-width:700px){#fab3d.tour .stappen{bottom:-14px;margin:12px -16px -14px;padding:10px 16px 14px}}
 #fab3d .paneel{scroll-padding:20px 0 84px}
+
+#fab3d .zegt.ik{background:#f6f4ff;color:#23264c;border-radius:14px 4px 14px 14px}#fab3d .zegt.ik b{color:#5a4fc4}
+#fab3d .inhoud .optie{display:block;width:100%;text-align:left;font-weight:500;line-height:1.4;padding:8px 13px;background:#f6f4ff;color:#23264c}#fab3d .inhoud .optie:hover{background:#fff}#fab3d .optie b,#fab3d .optie span,#fab3d .optie small{display:block}#fab3d .optie b{color:#5a4fc4}#fab3d .optie small{font-size:14px;color:#8a3a54}

@@ -1,4 +1,5 @@
-// The story of the demo: ten stops, what each one shows, and where the packages lie at that moment.
+// The story of the demo: eleven stops, what each one shows, and where the packages lie at that moment.
+import { IDEAS, PAGE } from "./idea.js";
 import { GOAL, TESTS, TRIES, CODE, run, show } from "./bill.js";
 import { chain, verify, LINES } from "./logbook.js";
 import { atLeast, afterExam } from "./trust.js";
@@ -13,25 +14,30 @@ const results = (f) => { const u = el("ul", "tests"); for (const r of run(f)) u.
 const bar = (label, parts, total) => el("div", "balk", el("span", "", label), el("div", "", ...parts.map(([n, cls, word]) => { const p = el("i", cls, String(n)); p.style.flexGrow = n / total; p.title = `${n} ${word}`; return p; })));
 
 // ---------------------------------------------------------------- the stops
-export const STEPS = ["Goal", "Plan", "Tests", "Build", "Review", "Done"];
+export const STEPS = ["Idea", "Goal", "Plan", "Tests", "Build", "Review", "Done"];
 export const STOPS = [
-  { id: "begin", title: "Welcome to HAL's factory", text: "HAL is a team of AI agents that runs on my own PC. It plans work, writes code, tests it and reviews it. Follow one small goal through the hall.",
+  { id: "begin", title: "Welcome to HAL's factory", text: "HAL is a team of AI agents that runs on my own PC. It plans work, writes code, tests it and reviews it. Follow one small idea through the hall, from the first talk to working code.",
     show: (box) => box.append(el("p", "noot", "This is a replay with example data. No AI is running and nothing leaves this page. The tests, the logbook and the ladder do really work: you can press them.")) },
-  { id: "goal", station: "doel", step: 0, title: "It starts with a goal", text: "I write down what I want, in plain words. This one splits a bill between friends.", show: (box) => box.append(goalList()) },
-  { id: "plan", station: "plan", step: 1, title: "The planner cuts it into small tasks", text: "Every task points back to the goal, so nobody quietly changes what I asked for. Only plans that pass the safety check may start without me.",
+  { id: "idea", station: "keuze", step: 0, title: "It starts with a rough idea", text: "I just talk. HAL thinks along first: he asks, shows other ways, and is honest about their weak spots.",
+    show: (box, go) => { const talk = el("div", ""); box.append(talk);
+      const page = (n) => { talk.replaceChildren(...(n ? [el("p", "noot", "Good choice too. It can be a next idea, and this tour goes on with HAL's advice.")] : []), el("div", "taken", ...PAGE.map(([k, v]) => el("div", "", el("b", "", k), v))), btn("Build it", (b) => { b.replaceWith(el("p", "uitslag", "A clear yes. Only now the team may start."), el("p", "noot", "Brainstorming is new and still being tested. In the last test HAL passed two of three talks.")); talk.lastChild.scrollIntoView({ block: "nearest" }); go(3); }, "hoofd")); go(2); };
+      const ways = () => { talk.replaceChildren(says("HAL", "You want no cent missing. I'd take the first way. My doubt: with the same friends every time, the last one works just as well."), ...IDEAS.map((x, n) => { const b = btn("", () => page(n), "optie"); b.append(el("b", "", x.name), el("span", "", x.what), el("small", "", `Weak spot: ${x.weak}`)); return b; })); go(1); };
+      talk.append(says("Me", "I have an idea. After dinner with friends, splitting the bill is always a mess.", "ik"), says("HAL", "What goes wrong most? I ask because the answer decides what we build."), el("div", "keuze", btn("The cents never add up", ways, "hoofd"), btn("You pick", ways)), el("p", "noot", "HAL asks at most three questions, one at a time.")); } },
+  { id: "goal", station: "doel", step: 1, title: "The idea becomes a goal", text: "The page from the brainstorm turns into a short list of rules. Everything after this is checked against it.", show: (box) => box.append(goalList()) },
+  { id: "plan", station: "plan", step: 2, title: "The planner cuts it into small tasks", text: "Every task points back to the goal, so nobody quietly changes what I asked for. Only plans that pass the safety check may start without me.",
     show: (box) => box.append(el("div", "taken", el("div", "", el("b", "", "BILL-01"), "Split the amount into whole cents"), el("div", "", el("b", "", "BILL-02"), "Print one line per person, like “Ann pays 3.34”. Needs BILL-01."))) },
-  { id: "tests", station: "testcheck", step: 2, title: "First the test, then the code", text: "One agent writes when something is good. Another agent checks that against the goal, before any code exists.",
+  { id: "tests", station: "testcheck", step: 3, title: "First the test, then the code", text: "One agent writes when something is good. Another agent checks that against the goal, before any code exists.",
     show: (box) => { const u = el("ul", "tests klaar"); TESTS.forEach((t) => u.append(el("li", "", el("b", "", "Test"), el("span", "", `${t.name}: ${t.want}`))));
       box.append(says("Test writer", "1000 cents, 3 people: [333,333,334]"), says("Test checker", "Refused. The goal says the first people pay the extra cent, so it must be [334,333,333].", "nee"), el("p", "kop", "After the repair, these four are frozen. The builder can't change them."), u); } },
-  { id: "build", station: "bouwen", step: 3, title: "The builder writes the code", text: "The code only runs in a closed room: a Docker container without internet. Run the tests on each try.",
+  { id: "build", station: "bouwen", step: 4, title: "The builder writes the code", text: "The code only runs in a closed room: a Docker container without internet. Run the tests on each try.",
     show: (box, go) => { const out = el("div", ""), pick = (n, press) => { out.replaceChildren(code(TRIES[n]), btn("Run the tests", (b) => { const r = run(CODE[n]), good = r.filter((x) => x.ok).length; b.replaceWith(results(CODE[n]), el("p", "uitslag", n ? "4 of 4 pass. Ready? Not yet: someone else has to look at it first." : `${good} of 4 pass. Three people paid 9.99 together. The builder gets this back and tries again.`)); go(n ? 2 : 1); }, "hoofd")); [a, b].forEach((x, i) => x.setAttribute("aria-pressed", String(i === n))); if (press) go(0); };
       const a = btn("First try", () => pick(0, true)), b = btn("Second try", () => pick(1, true)); box.append(el("div", "keuze", a, b), out); pick(0); } },
-  { id: "review", station: "keuring", step: 4, title: "All tests pass, and it's still wrong", text: "That's why nobody here approves their own work. The reviewer lays the code next to the goal. Can you see what is missing?",
+  { id: "review", station: "keuring", step: 5, title: "All tests pass, and it's still wrong", text: "That's why nobody here approves their own work. The reviewer lays the code next to the goal. Can you see what is missing?",
     show: (box, go) => { const more = el("div", ""); box.append(more);
       more.append(code(TRIES[1]), btn("Show what the reviewer found", () => { more.replaceChildren(goalList(3), says("Reviewer", `Refused. split_bill(-100, 3) gives ${show(() => CODE[1](-100, 3))}. The goal says that is an error, and no test covers it.`, "nee"), btn("Repair it", () => { more.replaceChildren(code(TRIES[2]), el("p", "uitslag", `Third try: split_bill(-100, 3) now gives “${show(() => CODE[2](-100, 3))}”, and ${run(CODE[2]).filter((x) => x.ok).length} of 4 tests pass.`), says("Reviewer", "Approved.", "ja")); go(2); }, "hoofd")); go(1); }, "hoofd")); } },
-  { id: "ask", station: "testcheck", step: 3, title: "Stuck? Ask up, like in a company", text: "BILL-02 failed twice. The builder may ask Claude one question, but only a good one: what I tried, and exactly what I don't know.",
+  { id: "ask", station: "testcheck", step: 4, title: "Stuck? Ask up, like in a company", text: "BILL-02 failed twice. The builder may ask Claude one question, but only a good one: what I tried, and exactly what I don't know.",
     show: (box) => box.append(says("Builder", "I tried: total / 100. I don't know: why does 330 / 100 print as 3.3 where the test expects 3.30? My idea: add a zero. How sure: 60%."), says("Claude", "Don't divide. Keep whole cents until the end, and always print the cents with two digits.", "ja"), el("p", "noot", "Claude gives advice and approves nothing. At most 20 questions a day, and never my private files. What Claude can't settle comes to me.")) },
-  { id: "done", station: "klaar", step: 5, title: "Done, and it's all in the logbook", text: "Every line is locked to the line before it. Try to cheat: change one line and see what happens.",
+  { id: "done", station: "klaar", step: 6, title: "Done, and it's all in the logbook", text: "Every line is locked to the line before it. Try to cheat: change one line and see what happens.",
     show: (box) => { const rows = chain(LINES), out = el("ol", "boek"), st = el("p", "uitslag"), knop = btn("Change line 7", () => { const r = rows[6], cheat = r.what.includes("rejected"); r.what = cheat ? "BILL-01 approved" : LINES[6][1]; draw(); }, "hoofd");
       const draw = () => { const bad = verify(rows); out.replaceChildren(...rows.map((r) => el("li", bad && r.seq >= bad ? "mis" : "", el("b", "", r.who), el("span", "", r.what), el("code", "", r.hash.slice(0, 6))))); st.textContent = bad ? `Caught. Line ${bad} no longer fits its own hash, so nothing from there on can be trusted.` : "The whole book fits."; knop.textContent = bad ? "Put it back" : "Change line 7"; };
       draw(); box.append(knop, st, out); } },
@@ -61,7 +67,8 @@ export function fill(box, i, go) {
 export function belt(id, phase) {
   const at = STOPS.findIndex((s) => s.id === id), P = "split_bill", t = (a, b) => [["BILL-01", ...a], ["BILL-02", ...b]].map(([k, status]) => ({ id: k, project: P, status })), act = (task, step) => [{ task, step }];
   const w = { hal: { mood: "building" }, projects: [], tasks: [], activity: [], alerts: [], roadmaps: [], planning: null }, d = { world: w, review: { goals: [], waiting: [], recent: [] } };
-  if (id === "goal" || id === "begin") d.review.goals = [{ name: P, errors: [] }];
+  if (id === "idea") d.ideeen = [{ id: 1, text: "Split the bill" }];
+  else if (id === "goal" || id === "begin") d.review.goals = [{ name: P, errors: [] }];
   else if (id === "plan") w.planning = { project: P, step: "", done: 0, total: 0 };
   else if (id === "tests") { w.planning = { project: P, step: "", done: 1, total: 2 }; d.checking = P; }
   else if (id === "build") { w.tasks = t([phase === 1 ? "stuck" : "working"], ["todo"]); w.activity = phase === 1 ? [] : act("BILL-01", phase === 2 ? "testing" : "starting"); }

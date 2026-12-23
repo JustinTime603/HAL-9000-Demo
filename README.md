@@ -6,11 +6,11 @@ HAL is my personal project. I give it a goal in plain words, and a team of AI ag
 
 [![A goal going through HAL's factory. Click to open the demo.](media/hal-demo.gif)](https://justintime603.github.io/HAL-9000-Demo/)
 
-**This is a demo, not HAL itself.** It replays one small goal with made-up data. No AI is running in it. The code of HAL is in a private repository.
+**This is a demo, not HAL itself.** It replays one small idea with made-up data. No AI is running in it. The code of HAL is in a private repository.
 
 ## Try the demo
 
-**[Open the demo in your browser](https://justintime603.github.io/HAL-9000-Demo/)** and click **Follow the goal** for the tour: ten stops, about three minutes. Some things really work and you can press them:
+**[Open the demo in your browser](https://justintime603.github.io/HAL-9000-Demo/)** and click **Follow the idea** for the tour: eleven stops, about four minutes. It starts with a short brainstorm with HAL, and ends with working code. The talks are made up, but some things really work and you can press them:
 
 - run the tests on the first and the second try of the code;
 - find the mistake that all the tests missed;
@@ -25,7 +25,9 @@ Prefer a copy on your own computer? Click **Code**, then **Download ZIP**, unpac
 
 ```mermaid
 flowchart LR
-    G[Goal<br/>in plain words] --> P[Planner<br/>2 to 6 small tasks]
+    I[Rough idea] --> H[Brainstorm<br/>with HAL]
+    H -->|I say: build it| G[Goal<br/>in plain words]
+    G --> P[Planner<br/>2 to 6 small tasks]
     P --> T[Test writer]
     T --> C{Test checker}
     C -->|wrong test| T
@@ -40,6 +42,7 @@ flowchart LR
     Q -.can't settle it.-> ME[Me]
 ```
 
+- **It starts with a talk.** HAL asks at most three questions, shows a few ways with their weak spots, and says when building nothing is just as good. Then he writes one page. The team starts only after a clear yes from me.
 - **Tests come first.** One agent writes them, another checks them against the goal, and then they are frozen. The builder can't change a test to get a pass.
 - **Nobody approves their own work.** The builder and the reviewer get separate jobs. For now they are the same model, and that is a weak spot I'm testing (see below).
 - **Freedom is earned.** Each agent has a step on a trust ladder. Code works out the step from exam results and real work: one step up per exam at most, down at once. No AI can promote itself.
